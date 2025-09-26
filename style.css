@@ -1,0 +1,129 @@
+/* 1. Pengaturan Dasar dan Tema Warna Pastel */
+body {
+    /* Latar belakang gradasi maroon pastel yang lembut */
+    background: linear-gradient(135deg, #f7e8e8 0%, #e0b0b0 100%); 
+    font-family: 'Georgia', serif; 
+    text-align: center;
+    /* Menengahkan kartu di tengah layar */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #550000; /* Teks berwarna maroon gelap agar terbaca */
+    overflow: hidden; /* Penting agar efek tidak menimbulkan scrollbar */
+}
+
+/* 2. Styling Kartu Ulang Tahun */
+.birthday-card {
+    /* Kartu berwarna putih transparan dengan bingkai dan bayangan maroon pastel */
+    background-color: rgba(255, 255, 255, 0.9); 
+    border: 1px solid #c08080; 
+    padding: 40px;
+    border-radius: 15px; 
+    box-shadow: 0 0 20px rgba(192, 128, 128, 0.5); 
+    max-width: 450px;
+    position: relative;
+    z-index: 10; /* Pastikan kartu di atas semua efek */
+}
+
+/* 3. Styling Teks */
+h1 {
+    color: #a52a2a; /* Warna Maroon utama */
+    font-size: 2.2em;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.message {
+    color: #c08080; /* Maroon Pastel untuk teks kecil */
+    font-style: italic;
+    margin: 25px 0;
+}
+
+/* 4. Styling Foto Idola */
+.pacarLUNA-image {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    border-radius: 5px; 
+    border: 3px solid #c08080; /* Bingkai Maroon Pastel */
+    object-fit: cover;
+    margin-bottom: 20px;
+}
+
+/* 5. Styling Tombol Kejutan */
+#surprise-button {
+    background-color: #c08080; 
+    color: white; 
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+#surprise-button:hover {
+    background-color: #d8a0a0; 
+    box-shadow: 0 0 10px #c08080;
+}
+
+/* 6. Pengaturan Posisi Efek (PENTING untuk Fix Posisi) */
+
+/* Lapisan untuk kembang api, menutupi seluruh layar */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+/* Wadah bunga, menutupi seluruh layar agar bunga jatuh merata */
+#flower-container {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 5; 
+    pointer-events: none; /* Agar tidak menghalangi klik tombol */
+}
+
+/* Styling setiap elemen bunga (mawar) */
+.flower {
+    position: absolute;
+    color: #a52a2a; /* Warna mawar (maroon) */
+    font-size: 25px;
+    pointer-events: none; 
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+/* Animasi bunga jatuh */
+@keyframes fall {
+    0% { transform: translate(0, -100px) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translate(var(--x-end), 100vh) rotate(var(--rot-end)); opacity: 0; }
+}
+
+/* Styling bintang kembang api (percikan cahaya) */
+.firework-star {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    opacity: 0;
+    z-index: 100;
+    background-color: white; 
+    animation: explode 1.5s ease-out forwards;
+}
+
+/* Animasi kembang api meledak */
+@keyframes explode {
+    0% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.5); }
+}
